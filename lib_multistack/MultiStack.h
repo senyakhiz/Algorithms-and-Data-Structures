@@ -120,7 +120,7 @@ T& MultiStack<T>::top(size_t number) {
 
 template <class T>
 bool MultiStack<T>::is_emphy() const noexcept {
-    return _val = 0;
+    return _val == 0;
 }
 
 template <class T>
@@ -130,12 +130,19 @@ bool MultiStack<T>::is_full() const noexcept {
 
 template <class T>
 bool MultiStack<T>::is_emphy(size_t number) const noexcept {
-    return _top[number] < _L[number];
+    if (number >= _count) {
+        return true;
+    }
+    return _top[number] == 0;
 }
 
 template <class T>
 bool MultiStack<T>::is_full(size_t number) const noexcept {
-    return _top[number] > _R[number];
+    if (number >= _count) {
+        return false;
+    }
+    size_t seg = _R[number] - _L[number] + 1;
+    return _top[number] >= seg;
 }
 
 template <class T>

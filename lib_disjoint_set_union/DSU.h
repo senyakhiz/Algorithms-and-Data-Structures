@@ -36,12 +36,31 @@ size_t DSU::find(size_t element) const {
     if (_parent[element] == element + 1) {
         return element;
     }
-    _parent[element] = find(_parent[element]);
-    return _parent[element];
+
+    size_t root = find(_parent[element] - 1);
+    _parent[element] = root + 1;
+    return root;
 }
 
 void DSU::unification(size_t element1, size_t element2) {
-    
+    size_t root1 = find(element1);
+    size_t root2 = find(element2);
+
+    if (root1 == root2) {
+        return;
+    }
+
+    if (_rank[root1] < _rank[root2]) {
+        size_t tmp = root1;
+        root1 = root2;
+        root2 = tmp;
+    }
+
+    _parent[root2] = root1 + 1;
+
+    if (_rank[root1] == _rank[root2]) {
+        ++_rank[root1];
+    }
 }
 
 size_t DSU::get_size() const noexcept {
