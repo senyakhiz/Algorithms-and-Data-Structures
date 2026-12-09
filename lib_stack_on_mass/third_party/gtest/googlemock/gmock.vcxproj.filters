@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="E:\Вуз\программирование\github\Algorithms-and-Data-Structures\third_party\gtest\googletest\src\gtest-all.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\Вуз\программирование\github\Algorithms-and-Data-Structures\third_party\gtest\googlemock\src\gmock-all.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="E:\Вуз\программирование\github\Algorithms-and-Data-Structures\third_party\gtest\googlemock\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{3B148F65-38C8-38C6-9B67-2D8AF51AE68F}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

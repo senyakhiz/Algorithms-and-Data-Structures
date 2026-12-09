@@ -86,7 +86,13 @@ bool TStackOnMass<T>::is_full() const noexcept {
 
 template <class T>
 bool TStackOnMass<T>::check_breckets(std::string expression) {
-    size_t max_size = expression.length() > 0 ? expression.length() : 1;
+    size_t max_size;
+    
+    if (expression.length() > 0) {
+        max_size = expression.length();
+    } else {
+        max_size = 1;
+    }
     TStackOnMass<char> st(max_size);
 
     for (char c : expression) {

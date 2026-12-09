@@ -1,0 +1,19 @@
+{
+	"InstallScripts" : 
+	[
+		"E:/\u0412\u0443\u0437/\u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435/github/Algorithms-and-Data-Structures/lib_stack_on_mass/cmake_install.cmake",
+		"E:/\u0412\u0443\u0437/\u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435/github/Algorithms-and-Data-Structures/lib_stack_on_mass/lib_easy_example/cmake_install.cmake",
+		"E:/\u0412\u0443\u0437/\u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435/github/Algorithms-and-Data-Structures/lib_stack_on_mass/lib_vector/cmake_install.cmake",
+		"E:/\u0412\u0443\u0437/\u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435/github/Algorithms-and-Data-Structures/lib_stack_on_mass/lib_stack_on_mass/cmake_install.cmake",
+		"E:/\u0412\u0443\u0437/\u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435/github/Algorithms-and-Data-Structures/lib_stack_on_mass/lib_queue/cmake_install.cmake",
+		"E:/\u0412\u0443\u0437/\u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435/github/Algorithms-and-Data-Structures/lib_stack_on_mass/lib_multistack/cmake_install.cmake",
+		"E:/\u0412\u0443\u0437/\u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435/github/Algorithms-and-Data-Structures/lib_stack_on_mass/lib_double_linked_list/cmake_install.cmake",
+		"E:/\u0412\u0443\u0437/\u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435/github/Algorithms-and-Data-Structures/lib_stack_on_mass/lib_disjoint_set_union/cmake_install.cmake",
+		"E:/\u0412\u0443\u0437/\u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435/github/Algorithms-and-Data-Structures/lib_stack_on_mass/main/cmake_install.cmake",
+		"E:/\u0412\u0443\u0437/\u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435/github/Algorithms-and-Data-Structures/lib_stack_on_mass/third_party/gtest/cmake_install.cmake",
+		"E:/\u0412\u0443\u0437/\u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435/github/Algorithms-and-Data-Structures/lib_stack_on_mass/third_party/gtest/googlemock/cmake_install.cmake",
+		"E:/\u0412\u0443\u0437/\u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435/github/Algorithms-and-Data-Structures/lib_stack_on_mass/third_party/gtest/googletest/cmake_install.cmake",
+		"E:/\u0412\u0443\u0437/\u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435/github/Algorithms-and-Data-Structures/lib_stack_on_mass/tests/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

@@ -1,0 +1,417 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{2299C609-574E-33A0-92B4-38D67037BE98}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>Application</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass\main\Debug\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Application.dir\Debug\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Application</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass\main\Release\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Application.dir\Release\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Application</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass\main\MinSizeRel\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Application.dir\MinSizeRel\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Application</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass\main\RelWithDebInfo\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Application.dir\RelWithDebInfo\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Application</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</GenerateManifest>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_easy_example;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_vector;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_queue;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_multistack;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_double_linked_list;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_disjoint_set_union;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FloatingPointModel></FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_easy_example;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_vector;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_queue;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_multistack;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_double_linked_list;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_disjoint_set_union;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_easy_example;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_vector;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_queue;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_multistack;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_double_linked_list;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_disjoint_set_union;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>..\lib_easy_example\Debug\EasyExample.lib;..\lib_vector\Debug\Vector.lib;..\lib_stack_on_mass\Debug\StackOnMass.lib;..\lib_queue\Debug\Queue.lib;..\lib_multistack\Debug\MultiStack.lib;..\lib_double_linked_list\Debug\DoubleLinkedList.lib;..\lib_disjoint_set_union\Debug\DisjointSetUnion.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <DataExecutionPrevention></DataExecutionPrevention>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers></ImageHasSafeExceptionHandlers>
+      <ImportLibrary>E:/Вуз/программирование/github/Algorithms-and-Data-Structures/lib_stack_on_mass/main/Debug/Application.lib</ImportLibrary>
+      <LinkErrorReporting></LinkErrorReporting>
+      <ProgramDataBaseFile>E:/Вуз/программирование/github/Algorithms-and-Data-Structures/lib_stack_on_mass/main/Debug/Application.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress></RandomizedBaseAddress>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_easy_example;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_vector;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_queue;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_multistack;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_double_linked_list;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_disjoint_set_union;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FloatingPointModel></FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_easy_example;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_vector;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_queue;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_multistack;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_double_linked_list;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_disjoint_set_union;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_easy_example;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_vector;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_queue;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_multistack;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_double_linked_list;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_disjoint_set_union;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>..\lib_easy_example\Release\EasyExample.lib;..\lib_vector\Release\Vector.lib;..\lib_stack_on_mass\Release\StackOnMass.lib;..\lib_queue\Release\Queue.lib;..\lib_multistack\Release\MultiStack.lib;..\lib_double_linked_list\Release\DoubleLinkedList.lib;..\lib_disjoint_set_union\Release\DisjointSetUnion.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <DataExecutionPrevention></DataExecutionPrevention>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers></ImageHasSafeExceptionHandlers>
+      <ImportLibrary>E:/Вуз/программирование/github/Algorithms-and-Data-Structures/lib_stack_on_mass/main/Release/Application.lib</ImportLibrary>
+      <LinkErrorReporting></LinkErrorReporting>
+      <ProgramDataBaseFile>E:/Вуз/программирование/github/Algorithms-and-Data-Structures/lib_stack_on_mass/main/Release/Application.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress></RandomizedBaseAddress>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_easy_example;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_vector;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_queue;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_multistack;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_double_linked_list;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_disjoint_set_union;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FloatingPointModel></FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MinSpace</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR="MinSizeRel"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_easy_example;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_vector;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_queue;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_multistack;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_double_linked_list;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_disjoint_set_union;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_easy_example;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_vector;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_queue;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_multistack;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_double_linked_list;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_disjoint_set_union;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>..\lib_easy_example\MinSizeRel\EasyExample.lib;..\lib_vector\MinSizeRel\Vector.lib;..\lib_stack_on_mass\MinSizeRel\StackOnMass.lib;..\lib_queue\MinSizeRel\Queue.lib;..\lib_multistack\MinSizeRel\MultiStack.lib;..\lib_double_linked_list\MinSizeRel\DoubleLinkedList.lib;..\lib_disjoint_set_union\MinSizeRel\DisjointSetUnion.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <DataExecutionPrevention></DataExecutionPrevention>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers></ImageHasSafeExceptionHandlers>
+      <ImportLibrary>E:/Вуз/программирование/github/Algorithms-and-Data-Structures/lib_stack_on_mass/main/MinSizeRel/Application.lib</ImportLibrary>
+      <LinkErrorReporting></LinkErrorReporting>
+      <ProgramDataBaseFile>E:/Вуз/программирование/github/Algorithms-and-Data-Structures/lib_stack_on_mass/main/MinSizeRel/Application.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress></RandomizedBaseAddress>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_easy_example;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_vector;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_queue;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_multistack;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_double_linked_list;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_disjoint_set_union;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FloatingPointModel></FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_easy_example;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_vector;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_queue;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_multistack;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_double_linked_list;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_disjoint_set_union;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_easy_example;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_vector;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_queue;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_multistack;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_double_linked_list;E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_disjoint_set_union;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>..\lib_easy_example\RelWithDebInfo\EasyExample.lib;..\lib_vector\RelWithDebInfo\Vector.lib;..\lib_stack_on_mass\RelWithDebInfo\StackOnMass.lib;..\lib_queue\RelWithDebInfo\Queue.lib;..\lib_multistack\RelWithDebInfo\MultiStack.lib;..\lib_double_linked_list\RelWithDebInfo\DoubleLinkedList.lib;..\lib_disjoint_set_union\RelWithDebInfo\DisjointSetUnion.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <DataExecutionPrevention></DataExecutionPrevention>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers></ImageHasSafeExceptionHandlers>
+      <ImportLibrary>E:/Вуз/программирование/github/Algorithms-and-Data-Structures/lib_stack_on_mass/main/RelWithDebInfo/Application.lib</ImportLibrary>
+      <LinkErrorReporting></LinkErrorReporting>
+      <ProgramDataBaseFile>E:/Вуз/программирование/github/Algorithms-and-Data-Structures/lib_stack_on_mass/main/RelWithDebInfo/Application.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress></RandomizedBaseAddress>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="E:\Вуз\программирование\github\Algorithms-and-Data-Structures\main\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule E:/Вуз/программирование/github/Algorithms-and-Data-Structures/main/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SE:/Вуз/программирование/github/Algorithms-and-Data-Structures -BE:/Вуз/программирование/github/Algorithms-and-Data-Structures/lib_stack_on_mass --check-stamp-file E:/Вуз/программирование/github/Algorithms-and-Data-Structures/lib_stack_on_mass/main/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass\main\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule E:/Вуз/программирование/github/Algorithms-and-Data-Structures/main/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SE:/Вуз/программирование/github/Algorithms-and-Data-Structures -BE:/Вуз/программирование/github/Algorithms-and-Data-Structures/lib_stack_on_mass --check-stamp-file E:/Вуз/программирование/github/Algorithms-and-Data-Structures/lib_stack_on_mass/main/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass\main\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule E:/Вуз/программирование/github/Algorithms-and-Data-Structures/main/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SE:/Вуз/программирование/github/Algorithms-and-Data-Structures -BE:/Вуз/программирование/github/Algorithms-and-Data-Structures/lib_stack_on_mass --check-stamp-file E:/Вуз/программирование/github/Algorithms-and-Data-Structures/lib_stack_on_mass/main/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass\main\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule E:/Вуз/программирование/github/Algorithms-and-Data-Structures/main/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SE:/Вуз/программирование/github/Algorithms-and-Data-Structures -BE:/Вуз/программирование/github/Algorithms-and-Data-Structures/lib_stack_on_mass --check-stamp-file E:/Вуз/программирование/github/Algorithms-and-Data-Structures/lib_stack_on_mass/main/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass\main\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="E:\Вуз\программирование\github\Algorithms-and-Data-Structures\main\main.cpp" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass\ZERO_CHECK.vcxproj">
+      <Project>{D407BEF6-4A25-3C30-83D6-D28398B7D4D5}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+    <ProjectReference Include="E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass\lib_disjoint_set_union\DisjointSetUnion.vcxproj">
+      <Project>{8E282EF5-6EF4-3E16-89BD-5C445D1D79DA}</Project>
+      <Name>DisjointSetUnion</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass\lib_double_linked_list\DoubleLinkedList.vcxproj">
+      <Project>{464BBED5-8CAE-32DF-9841-BC028D696F3D}</Project>
+      <Name>DoubleLinkedList</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass\lib_easy_example\EasyExample.vcxproj">
+      <Project>{F46986FD-3342-30F7-8CE9-834381E6FA11}</Project>
+      <Name>EasyExample</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass\lib_multistack\MultiStack.vcxproj">
+      <Project>{10832CEB-3CCC-30E4-86C6-40212F373838}</Project>
+      <Name>MultiStack</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass\lib_queue\Queue.vcxproj">
+      <Project>{C643729A-32B9-3F14-A26F-71510AD5C5FB}</Project>
+      <Name>Queue</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass\lib_stack_on_mass\StackOnMass.vcxproj">
+      <Project>{80981185-4C7A-3E79-AFB7-AD21F7767803}</Project>
+      <Name>StackOnMass</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\Вуз\программирование\github\Algorithms-and-Data-Structures\lib_stack_on_mass\lib_vector\Vector.vcxproj">
+      <Project>{8C58A95C-D51C-3EBF-BDE3-A4B86526C5FD}</Project>
+      <Name>Vector</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
