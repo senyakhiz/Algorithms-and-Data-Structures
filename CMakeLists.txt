@@ -18,6 +18,7 @@ add_subdirectory(lib_vector)
 add_subdirectory(lib_stack_on_mass)
 add_subdirectory(lib_queue)
 add_subdirectory(lib_deque)
+add_subdirectory(lib_list)
 add_subdirectory(lib_multistack)
 add_subdirectory(lib_double_linked_list)
 add_subdirectory(lib_disjoint_set_union)    # подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_easy_example
