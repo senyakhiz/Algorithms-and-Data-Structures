@@ -3,6 +3,8 @@
 #ifndef LIB_DISJOINT_SET_UNION_DSU_H_
 #define LIB_DISJOINT_SET_UNION_DSU_H_
 
+#include <stdexcept>
+
 class DSU {
     size_t* _parent;
     size_t _size;
@@ -11,7 +13,7 @@ class DSU {
      explicit DSU(size_t size = 0);
      ~DSU();
      void unification(size_t element1, size_t element2);
-     size_t find(size_t element) const;
+     size_t find(size_t element);
 
      size_t get_size() const noexcept;
 
@@ -22,7 +24,7 @@ DSU::DSU(size_t size) {
     _parent = new size_t[size];
     _rank = new size_t[size];
     for (size_t i = 0; i < size; i++) {
-        _parent[i] = i + 1;
+        _parent[i] = i;
         _rank[i] = 0;
     }
 }
@@ -32,13 +34,16 @@ DSU::~DSU() {
     delete[] _rank;
 }
 
-size_t DSU::find(size_t element) const {
-    if (_parent[element] == element + 1) {
+size_t DSU::find(size_t element) {
+    if (element >= _size) {
+        throw std::out_of_range("element out of range");
+    }
+    if (_parent[element] == element) {
         return element;
     }
 
-    size_t root = find(_parent[element] - 1);
-    _parent[element] = root + 1;
+    size_t root = find(_parent[element]);
+    _parent[element] = root;
     return root;
 }
 
@@ -56,7 +61,7 @@ void DSU::unification(size_t element1, size_t element2) {
         root2 = tmp;
     }
 
-    _parent[root2] = root1 + 1;
+    _parent[root2] = root1;
 
     if (_rank[root1] == _rank[root2]) {
         ++_rank[root1];
