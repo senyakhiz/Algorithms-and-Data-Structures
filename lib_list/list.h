@@ -4,6 +4,7 @@
 #define LIB_LIST_LIST_H_
 
 #include <cstddef>
+#include <iterator>
 #include <utility>
 
 template <class T>
@@ -16,12 +17,58 @@ struct TNode {
 
 template <class T>
 class List {
- private:
-    TNode<T>* _head;
-    TNode<T>* _tail;
-    size_t _size;
-
  public:
+    class Iterator {
+     public:
+        using iterator_category = std::forward_iterator_tag;
+        using value_type = T;
+        using difference_type = std::ptrdiff_t;
+        using pointer = T*;
+        using reference = T&;
+
+        Iterator(TNode<T>* node = nullptr) : _node(node) {}
+
+        reference operator*()  const { return _node->_data; }
+        pointer   operator->() const { return &_node->_data; }
+
+        Iterator& operator++() { _node = _node->_next; return *this; }
+        Iterator  operator++(int) { Iterator tmp(*this); ++(*this); return tmp; }
+
+        bool operator==(const Iterator& o) const { return _node == o._node; }
+        bool operator!=(const Iterator& o) const { return _node != o._node; }
+
+     private:
+        TNode<T>* _node;
+        friend class ConstIterator;
+    };
+
+    class ConstIterator {
+    public:
+        using iterator_category = std::forward_iterator_tag;
+        using value_type = T;
+        using difference_type = std::ptrdiff_t;
+        using pointer = const T*;
+        using reference = const T&;
+
+        ConstIterator(const TNode<T>* node = nullptr) : _node(node) {}
+        ConstIterator(const Iterator& it) : _node(it._node) {}
+
+        reference operator*()  const { return _node->_data; }
+        pointer   operator->() const { return &_node->_data; }
+
+        ConstIterator& operator++() { _node = _node->_next; return *this; }
+        ConstIterator  operator++(int) { ConstIterator tmp(*this); ++(*this); return tmp; }
+
+        bool operator==(const ConstIterator& o) const { return _node == o._node; }
+        bool operator!=(const ConstIterator& o) const { return _node != o._node; }
+
+     private:
+        const TNode<T>* _node;
+    };
+
+    using iterator = Iterator;
+    using const_iterator = ConstIterator;
+
     List();
     ~List();
     List(const List& other);
@@ -33,7 +80,6 @@ class List {
     void push_back(const T& value);
     void push_front(const T& value);
     void pop_back();
-
     void pop_front();
 
     T& front() { return _head->_data; }
@@ -46,11 +92,23 @@ class List {
     size_t size() const { return _size; }
 
     void clear();
+
+    iterator        begin() { return iterator(_head); }
+    iterator        end() { return iterator(nullptr); }
+    const_iterator  begin()  const { return const_iterator(_head); }
+    const_iterator  end()    const { return const_iterator(nullptr); }
+    const_iterator  cbegin() const { return const_iterator(_head); }
+    const_iterator  cend()   const { return const_iterator(nullptr); }
+
+private:
+    TNode<T>* _head;
+    TNode<T>* _tail;
+    size_t _size;
 };
 
 #endif  // LIB_LIST_LIST_H_
 
-template<class T>
+template <class T>
 TNode<T>::TNode(const T& value) {
     _data = value;
     _next = nullptr;
@@ -91,7 +149,7 @@ List<T>::List(List&& other) noexcept {
 }
 
 template<class T>
-List<T>& List<T>::operator= (const List& other) {
+List<T>& List<T>::operator=(const List& other) {
     if (this != &other) {
         clear();
         TNode<T>* cur = other._head;
@@ -122,7 +180,8 @@ void List<T>::push_back(const T& value) {
     TNode<T>* node = new TNode<T>(value);
     if (_tail == nullptr) {
         _head = node;
-    } else {
+    }
+    else {
         _tail->_next = node;
     }
     _tail = node;
@@ -142,9 +201,7 @@ void List<T>::push_front(const T& value) {
 
 template<class T>
 void List<T>::pop_back() {
-    if (_head == nullptr) {
-        return;
-    }
+    if (_head == nullptr) return;
     if (_head == _tail) {
         delete _head;
         _head = nullptr;
@@ -153,9 +210,7 @@ void List<T>::pop_back() {
         return;
     }
     TNode<T>* cur = _head;
-    while (cur->_next != _tail) {
-        cur = cur->_next;
-    }
+    while (cur->_next != _tail) cur = cur->_next;
     delete _tail;
     _tail = cur;
     _tail->_next = nullptr;
@@ -164,14 +219,10 @@ void List<T>::pop_back() {
 
 template<class T>
 void List<T>::pop_front() {
-    if (_head == nullptr) {
-        return;
-    }
+    if (_head == nullptr) return;
     TNode<T>* old = _head;
     _head = _head->_next;
-    if (_head == nullptr) {
-        _tail = nullptr;
-    }
+    if (_head == nullptr) _tail = nullptr;
     delete old;
     --_size;
 }
@@ -180,9 +231,9 @@ template<class T>
 void List<T>::clear() {
     TNode<T>* cur = _head;
     while (cur != nullptr) {
-        TNode<T>* _next = cur->_next;
+        TNode<T>* nxt = cur->_next;
         delete cur;
-        cur = _next;
+        cur = nxt;
     }
     _head = nullptr;
     _tail = nullptr;

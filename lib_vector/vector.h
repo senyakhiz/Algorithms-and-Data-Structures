@@ -7,6 +7,8 @@
 #include <algorithm>
 #include <cstddef>
 #include <utility>
+#include <stdexcept>
+#include <random>
 #include "../lib_vector/memdata.h"
 
 template <typename T>
@@ -66,6 +68,51 @@ class Vector {
     friend std::ostream& operator<<(std::ostream&, const Vector<U>&);
     template <typename U>
     friend std::istream& operator>>(std::istream&, Vector<U>&);
+
+    template <typename Type>
+    class Iterator {
+    private:
+        const Vector* _owner; 
+        size_t _pos;         
+
+        Type* _cur;
+
+        void update_cur() noexcept;
+        Iterator(const Vector* owner, size_t pos) noexcept;
+
+        template <typename OtherType>
+        friend class Iterator;
+        friend class Vector;
+
+    public:
+        Iterator() noexcept;
+        template <typename OtherType>
+        Iterator(const Vector<T>::Iterator<OtherType>& other) noexcept;
+
+        Iterator& operator=(const Iterator& other) noexcept;
+        Type& operator*() const noexcept;
+        Type* operator->() const noexcept;
+
+        template <typename OtherType>
+        bool operator==(const Iterator<OtherType>& other) const noexcept;
+
+        template <typename OtherType>
+        bool operator!=(const Iterator<OtherType>& other) const noexcept;
+
+        Iterator& operator++() noexcept;
+        Iterator operator++(int) noexcept;
+        Iterator& operator+=(std::ptrdiff_t n) noexcept;
+        Iterator operator+(std::ptrdiff_t n) const noexcept;
+    };
+    typedef Iterator<T>        iterator;
+    typedef Iterator<const T>  const_iterator;
+
+    iterator begin() noexcept;
+    iterator end() noexcept;
+    const_iterator begin() const noexcept;
+    const_iterator end() const noexcept;
+    const_iterator cbegin() const noexcept;
+    const_iterator cend() const noexcept;
 };
 
 template <typename T>
@@ -412,30 +459,6 @@ void Vector<T>::pop_back(size_t count) {
 }
 
 template <typename T>
-static void quick_sort(Vector<T>& vec, int left, int right) {
-    if (left >= right) return;
-
-    T pivot = vec[(left + right) / 2];
-    int i = left, j = right;
-
-    while (i <= j) {
-        while (vec[i] < pivot) i++;
-        while (vec[j] > pivot) j--;
-        if (i <= j) {
-            std::swap(vec[i], vec[j]);
-            i++;
-            j--;
-        }
-    }
-
-    if (left < j) {
-        quick_sort(vec, left, j);
-    }
-    if (i < right) {
-        quick_sort(vec, i, right);
-    }
-}
-template <typename T>
 void sort(Vector<T>& vec) {
     if (vec.size() <= 1) return;
 
@@ -488,6 +511,162 @@ std::istream& operator>>(std::istream& is, Vector<T>& vec) {
         vec.push_back(val);
     }
     return is;
+}
+
+template <typename T>
+template <typename Type>
+void Vector<T>::Iterator<Type>::update_cur() noexcept {
+    if (_owner != nullptr && _owner->_mem._data != nullptr &&
+        _owner->_mem._capacity > 0 && _pos < _owner->_mem._size) {
+        size_t real_index = (_owner->_front + _pos) % _owner->_mem._capacity;
+        _cur = _owner->_mem._data + real_index;
+    }
+    else {
+        _cur = nullptr;
+    }
+}
+
+template <typename T>
+template <typename Type>
+Vector<T>::Iterator<Type>::Iterator(const Vector* owner, size_t pos) noexcept {
+    _owner = owner; 
+    _pos = pos;
+    _cur = nullptr;
+    update_cur();
+}
+
+template <typename T>
+template <typename Type>
+Vector<T>::Iterator<Type>::Iterator() noexcept {
+    _owner = nullptr;
+    _pos = 0;
+    _cur = nullptr;
+}
+
+template <typename T>
+template <typename Type>
+template <typename OtherType>
+Vector<T>::Iterator<Type>::Iterator(const Vector<T>::Iterator<OtherType>& other) noexcept {
+    _owner = other._owner;
+    _pos = other._pos;
+    _cur = other._cur;
+}
+
+template <typename T>
+template <typename Type>
+typename Vector<T>::template Iterator<Type>&
+Vector<T>::Iterator<Type>::operator=(const Iterator& other) noexcept {
+    if (this != &other) {
+        _owner = other._owner;
+        _pos = other._pos;
+        _cur = other._cur;
+    }
+    return *this;
+}
+
+template <typename T>
+template <typename Type>
+Type& Vector<T>::Iterator<Type>::operator*() const noexcept {
+    return *_cur;
+}
+
+template <typename T>
+template <typename Type>
+Type* Vector<T>::Iterator<Type>::operator->() const noexcept {
+    return _cur;
+}
+
+template <typename T>
+template <typename Type>
+template <typename OtherType>
+bool Vector<T>::Iterator<Type>::operator==(const Iterator<OtherType>& other) const noexcept {
+    return _owner == other._owner && _pos == other._pos;
+}
+
+template <typename T>
+template <typename Type>
+template <typename OtherType>
+bool Vector<T>::Iterator<Type>::operator!=(const Iterator<OtherType>& other) const noexcept {
+    return !(*this == other);
+}
+
+template <typename T>
+template <typename Type>
+typename Vector<T>::template Iterator<Type>&
+Vector<T>::Iterator<Type>::operator++() noexcept {
+    if (_owner != nullptr && _pos < _owner->_mem._size) {
+        ++_pos;
+        update_cur();
+    }
+    return *this;
+}
+
+template <typename T>
+template <typename Type>
+typename Vector<T>::template Iterator<Type>
+Vector<T>::Iterator<Type>::operator++(int) noexcept {
+    Iterator tmp = *this;
+    ++(*this);
+    return tmp;
+}
+
+template <typename T>
+template <typename Type>
+typename Vector<T>::template Iterator<Type>&
+Vector<T>::Iterator<Type>::operator+=(std::ptrdiff_t n) noexcept {
+    if (_owner != nullptr) {
+        std::ptrdiff_t new_pos = static_cast<std::ptrdiff_t>(_pos) + n;
+        if (new_pos < 0) {
+            _pos = 0;
+        }
+        else if (new_pos > static_cast<std::ptrdiff_t>(_owner->_mem._size)) {
+            _pos = _owner->_mem._size;
+        }
+        else {
+            _pos = static_cast<size_t>(new_pos);
+        }
+        update_cur();
+    }
+    return *this;
+}
+
+template <typename T>
+template <typename Type>
+typename Vector<T>::template Iterator<Type>
+Vector<T>::Iterator<Type>::operator+(std::ptrdiff_t n) const noexcept {
+    Iterator tmp = *this;
+    tmp += n;
+    return tmp;
+}
+
+template <typename T>
+typename Vector<T>::iterator Vector<T>::begin() noexcept {
+    return iterator(this, 0);
+}
+
+template <typename T>
+typename Vector<T>::iterator Vector<T>::end() noexcept {
+    return iterator(this, _mem._size);
+}
+
+template <typename T>
+typename Vector<T>::const_iterator Vector<T>::begin() const noexcept {
+    return const_iterator(this, 0);
+}
+
+template <typename T>
+typename Vector<T>::const_iterator Vector<T>::end() const noexcept {
+    return const_iterator(this, _mem._size);
+}
+
+template <typename T>
+typename Vector<T>::const_iterator Vector<T>::cbegin() const noexcept {
+    return const_iterator(this, 0);
+}
+
+template <typename T>
+typename Vector<T>::const_iterator Vector<T>::cend() const noexcept {
+    return const_iterator(this, _mem._size);
 }
 
 #endif  // LIB_VECTOR_VECTOR_H_
