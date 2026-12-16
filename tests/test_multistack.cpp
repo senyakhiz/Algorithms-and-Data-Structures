@@ -72,7 +72,7 @@ TEST(MultiStackPushPop, PushBeyondCapacityIgnored) {
     EXPECT_TRUE(ms.is_full());
     EXPECT_TRUE(ms.is_full(0));
 
-    ms.push(0, 4);     
+    ms.push(0, 4);
     EXPECT_EQ(ms.top(0), 3);
     EXPECT_EQ(ms.pop(0), 3);
 }
@@ -84,10 +84,10 @@ TEST(MultiStackRepack, Pdf) {
     ms.push(2, 4);
     ms.push(2, 9);
     ms.push(2, 8);
-    ms.push(2, 4);           
-    ms.pop(0);          
-    ms.push(0, 4);            
-    ms.push(2, 5);            
+    ms.push(2, 4);
+    ms.pop(0);
+    ms.push(0, 4);
+    ms.push(2, 5);
 
     size_t s0 = 0;
     size_t s2 = 0;
@@ -110,7 +110,7 @@ TEST(MultiStackRepack, PdfScenarioFifoValues) {
     ms.push(2, 9);
     ms.push(2, 8);
     ms.push(2, 4);
-    ms.push(2, 5);            
+    ms.push(2, 5);
 
     EXPECT_EQ(ms.top(2), 5);
     EXPECT_EQ(ms.pop(2), 5);
@@ -125,18 +125,18 @@ TEST(MultiStackRepack, EmptyStackGetsCapacity) {
     MultiStack<int> ms(3, 6);
     ms.push(0, 1);
     ms.push(0, 2);
-    ms.push(2, 3);            
+    ms.push(2, 3);
     EXPECT_NO_THROW(ms.push(1, 42));
     EXPECT_EQ(ms.top(1), 42);
 }
 
 TEST(MultiStackRepack, RepackKeepsOtherStacksIntact) {
-    MultiStack<int> ms(2, 10);       
+    MultiStack<int> ms(2, 10);
     for (int i = 0; i < 5; ++i) {
-        ms.push(0, 100 + i);       
+        ms.push(0, 100 + i);
     }
-    ms.push(1, 999);         
-    ms.push(0, 200);                    
+    ms.push(1, 999);
+    ms.push(0, 200);
 
     EXPECT_EQ(ms.pop(0), 200);
     EXPECT_EQ(ms.pop(0), 104);
@@ -146,7 +146,7 @@ TEST(MultiStackRepack, RepackKeepsOtherStacksIntact) {
     EXPECT_EQ(ms.pop(0), 100);
     EXPECT_TRUE(ms.is_emphy(0));
 
-    EXPECT_EQ(ms.pop(1), 999);       
+    EXPECT_EQ(ms.pop(1), 999);
     EXPECT_TRUE(ms.is_emphy(1));
     EXPECT_TRUE(ms.is_emphy());
 }

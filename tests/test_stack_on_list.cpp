@@ -34,7 +34,7 @@ TEST(StackTest, PushPopLifo) {
 TEST(StackTest, TopIsMutable) {
     Stack<int> s;
     s.push(10);
-    s.top() = 42; 
+    s.top() = 42;
     EXPECT_EQ(s.top(), 42);
 }
 
