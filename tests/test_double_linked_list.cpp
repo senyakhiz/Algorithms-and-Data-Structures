@@ -1,6 +1,9 @@
+// Copyright 2026 Ksenia Kh
+
 #include <gtest/gtest.h>
 #include <string>
 #include <utility>
+#include <algorithm>
 
 #include "../lib_double_linked_list/double_linked_list.h"
 
@@ -149,10 +152,10 @@ TEST(DListTest, RemoveHeadAndTail) {
     lst.push_back(1);
     lst.push_back(2);
     lst.push_back(3);
-    lst.remove(1);  
+    lst.remove(1);
     EXPECT_EQ(lst.front(), 2);
     EXPECT_EQ(lst.size(), 2u);
-    lst.remove(3); 
+    lst.remove(3);
     EXPECT_EQ(lst.back(), 2);
     EXPECT_EQ(lst.size(), 1u);
 }

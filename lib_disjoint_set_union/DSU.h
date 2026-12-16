@@ -9,6 +9,7 @@ class DSU {
     size_t* _parent;
     size_t _size;
     size_t* _rank;
+ 
  public:
      explicit DSU(size_t size = 0);
      ~DSU();
@@ -72,4 +73,4 @@ size_t DSU::get_size() const noexcept {
     return _size;
 }
 
-#endif
+#endif // LIB_DISJOINT_SET_UNION_DSU_H_

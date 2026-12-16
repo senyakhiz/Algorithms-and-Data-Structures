@@ -57,8 +57,7 @@ MultiStack<T>::MultiStack(size_t count, size_t size) {
         _L[i] = pos;
         if (cap == 0) {
             _R[i] = pos - 1;
-        }
-        else {
+        } else {
             _R[i] = pos + cap - 1;
         }
         _top[i] = 0;
@@ -208,8 +207,7 @@ void MultiStack<T>::repack(size_t number) {
         _L[i] = pos;
         if (new_cap[i] == 0) {
             _R[i] = pos - 1;
-        }
-        else {
+        } else {
             _R[i] = pos + new_cap[i] - 1;
         }
         pos += new_cap[i];

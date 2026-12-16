@@ -9,10 +9,10 @@
 
 template <class T>
 class Queue {
-private:
+ private:
     List<T> _list;
 
-public:
+ public:
     Queue();
 
     void push(const T& value);

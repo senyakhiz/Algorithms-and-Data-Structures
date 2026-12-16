@@ -15,12 +15,13 @@ template <typename T> struct TNode {
 
 template <class T>
 class List {
-private:
+ 
+ private:
     TNode<T>* _head;
     TNode<T>* _tail;
     size_t _size;
 
-public:
+ public:
     List();
     ~List();
     List(const List& other);
@@ -53,7 +54,7 @@ public:
 template <class T>
 TNode<T>::TNode(const T& value) {
     _data = value;
-    _prev = nullptr; 
+    _prev = nullptr;
     _next = nullptr;
 }
 
@@ -124,8 +125,7 @@ void List<T>::push_back(const T& value) {
     node->_prev = _tail;
     if (_tail != nullptr) {
         _tail->_next = node;
-    }
-    else {
+    } else {
         _head = node;
     }
     _tail = node;
@@ -138,8 +138,7 @@ void List<T>::push_front(const T& value) {
     node->_next = _head;
     if (_head != nullptr) {
         _head->_prev = node;
-    }
-    else {
+    } else {
         _tail = node;
     }
     _head = node;
@@ -155,8 +154,7 @@ void List<T>::pop_back() {
     _tail = _tail->_prev;
     if (_tail != nullptr) {
         _tail->_next = nullptr;
-    }
-    else {
+    } else {
         _head = nullptr;
     }
     delete old;
@@ -172,8 +170,7 @@ void List<T>::pop_front() {
     _head = _head->_next;
     if (_head != nullptr) {
         _head->_prev = nullptr;
-    }
-    else {
+    } else {
         _tail = nullptr;
     }
     delete old;
@@ -215,14 +212,12 @@ void List<T>::remove(const T& value) {
         if (cur->_data == value) {
             if (cur->_prev != nullptr) {
                 cur->_prev->_next = cur->_next;
-            }
-            else {
+            } else {
                 _head = cur->_next;
             }
             if (cur->_next != nullptr) {
                 cur->_next->_prev = cur->_prev;
-            }
-            else {
+            } else {
                 _tail = cur->_prev;
             }
             delete cur;

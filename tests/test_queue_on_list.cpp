@@ -1,6 +1,9 @@
-//Copyright 2026 Ksenia Kh
+// Copyright 2026 Ksenia Kh
 
 #include <gtest/gtest.h>
+
+#include <algorithm>
+#include <string>
 
 #include "../lib_queue_on_list/queue_on_list.h"
 
@@ -17,8 +20,8 @@ TEST(QueueTest, PushPopFifo) {
     q.push(3);
 
     EXPECT_EQ(q.size(), 3u);
-    EXPECT_EQ(q.front(), 1);  
-    EXPECT_EQ(q.back(), 3);   
+    EXPECT_EQ(q.front(), 1);
+    EXPECT_EQ(q.back(), 3); 
 
     q.pop();
     EXPECT_EQ(q.front(), 2);
@@ -39,7 +42,7 @@ TEST(QueueTest, FrontAndBackOnSingleElement) {
 
 TEST(QueueTest, PopOnEmpty) {
     Queue<int> q;
-    q.pop();                  
+    q.pop();  
     EXPECT_TRUE(q.empty());
 }
 

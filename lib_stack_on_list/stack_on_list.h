@@ -9,10 +9,10 @@
 
 template <class T>
 class Stack {
-private:
+ private:
     List<T> _list;
 
-public:
+ public:
     Stack();
 
     void push(const T& value);

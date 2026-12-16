@@ -5,6 +5,7 @@
 
 #include <cstddef>
 #include <stdexcept>
+#include <utility>
 
 template <class T>
 class Deque {
@@ -12,7 +13,8 @@ class Deque {
     T* _data;
     size_t _front;
     size_t _back;
-public:
+ 
+ public:
     explicit Deque(size_t size);
     Deque(const Deque& other);
     Deque(Deque&& other) noexcept;
@@ -20,7 +22,7 @@ public:
 
     Deque& operator=(const Deque& other);
     Deque& operator=(Deque&& other) noexcept;
-    
+
     T& operator[](size_t i);
     const T& operator[](size_t i) const;
 

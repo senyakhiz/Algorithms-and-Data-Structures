@@ -1,4 +1,4 @@
-//Copyright 2026 Ksenia Kh 
+// Copyright 2026 Ksenia Kh
 
 #ifndef LIB_LIST_LIST_H_
 #define LIB_LIST_LIST_H_
@@ -16,12 +16,12 @@ struct TNode {
 
 template <class T>
 class List {
-private:
+ private:
     TNode<T>* _head;
     TNode<T>* _tail;
     size_t _size;
 
-public:
+ public:
     List();
     ~List();
     List(const List& other);
@@ -29,7 +29,7 @@ public:
 
     List& operator=(const List& other);
     List& operator=(List&& other) noexcept;
-    
+
     void push_back(const T& value);
     void push_front(const T& value);
     void pop_back();
@@ -51,7 +51,7 @@ public:
 #endif  // LIB_LIST_LIST_H_
 
 template<class T>
-TNode<T>::TNode(const T& value) { 
+TNode<T>::TNode(const T& value) {
     _data = value;
     _next = nullptr;
 }
@@ -64,8 +64,8 @@ List<T>::List() {
 }
 
 template<class T>
-List<T>::~List() { 
-    clear(); 
+List<T>::~List() {
+    clear();
 }
 
 template<class T>
@@ -82,7 +82,7 @@ List<T>::List(const List& other) {
 
 template<class T>
 List<T>::List(List&& other) noexcept {
-    _head = other._head; 
+    _head = other._head;
     _tail = other._tail;
     _size = other._size;
     other._head = nullptr;
@@ -122,8 +122,7 @@ void List<T>::push_back(const T& value) {
     TNode<T>* node = new TNode<T>(value);
     if (_tail == nullptr) {
         _head = node;
-    }
-    else {
+    } else {
         _tail->_next = node;
     }
     _tail = node;

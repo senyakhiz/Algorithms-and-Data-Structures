@@ -2,6 +2,9 @@
 
 #include <gtest/gtest.h>
 
+#include <algorithm>
+#include <string>
+
 #include "../lib_stack_on_list/stack_on_list.h"
 
 TEST(StackTest, EmptyOnConstruction) {
@@ -17,7 +20,7 @@ TEST(StackTest, PushPopLifo) {
     s.push(3);
 
     EXPECT_EQ(s.size(), 3u);
-    EXPECT_EQ(s.top(), 3);  
+    EXPECT_EQ(s.top(), 3);
 
     s.pop();
     EXPECT_EQ(s.top(), 2);
@@ -31,13 +34,13 @@ TEST(StackTest, PushPopLifo) {
 TEST(StackTest, TopIsMutable) {
     Stack<int> s;
     s.push(10);
-    s.top() = 42;            
+    s.top() = 42;      
     EXPECT_EQ(s.top(), 42);
 }
 
 TEST(StackTest, PopOnEmpty) {
     Stack<int> s;
-    s.pop();                 
+    s.pop();   
     EXPECT_TRUE(s.empty());
 }
 

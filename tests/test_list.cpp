@@ -1,5 +1,9 @@
+// Copyright 2026 Ksenia Kh
+
 #include <gtest/gtest.h>
 #include <utility>
+#include <algorithm>
+#include <string>
 #include "../lib_list/list.h"
 
 TEST(ListTest, EmptyOnConstruction) {
