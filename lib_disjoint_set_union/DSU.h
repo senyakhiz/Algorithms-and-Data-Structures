@@ -9,7 +9,7 @@ class DSU {
     size_t* _parent;
     size_t _size;
     size_t* _rank;
- 
+
  public:
      explicit DSU(size_t size = 0);
      ~DSU();
@@ -17,7 +17,6 @@ class DSU {
      size_t find(size_t element) const;
 
      size_t get_size() const noexcept;
-
 };
 
 DSU::DSU(size_t size) {

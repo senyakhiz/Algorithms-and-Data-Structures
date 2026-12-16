@@ -15,8 +15,7 @@ bool TStackOnMass<T>::check_breckets(std::string expression) {
 
     if (expression.length() > 0) {
         max_size = expression.length();
-    }
-    else {
+    } else {
         max_size = 1;
     }
     TStackOnMass<char> st(max_size);
@@ -24,8 +23,7 @@ bool TStackOnMass<T>::check_breckets(std::string expression) {
     for (char c : expression) {
         if (c == '(' || c == '[' || c == '{') {
             st.push(c);
-        }
-        else if (c == ')' || c == ']' || c == '}') {
+        } else if (c == ')' || c == ']' || c == '}') {
             if (st.is_empty()) {
                 return false;
             }

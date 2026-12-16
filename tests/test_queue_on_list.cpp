@@ -21,7 +21,7 @@ TEST(QueueTest, PushPopFifo) {
 
     EXPECT_EQ(q.size(), 3u);
     EXPECT_EQ(q.front(), 1);
-    EXPECT_EQ(q.back(), 3); 
+    EXPECT_EQ(q.back(), 3);
 
     q.pop();
     EXPECT_EQ(q.front(), 2);
@@ -42,7 +42,7 @@ TEST(QueueTest, FrontAndBackOnSingleElement) {
 
 TEST(QueueTest, PopOnEmpty) {
     Queue<int> q;
-    q.pop();  
+    q.pop();
     EXPECT_TRUE(q.empty());
 }
 

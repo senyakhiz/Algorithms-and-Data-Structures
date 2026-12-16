@@ -13,7 +13,7 @@ class Deque {
     T* _data;
     size_t _front;
     size_t _back;
- 
+
  public:
     explicit Deque(size_t size);
     Deque(const Deque& other);

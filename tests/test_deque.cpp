@@ -3,6 +3,8 @@
 #include <gtest/gtest.h>
 #include <string>
 #include <stdexcept>
+#include <utility>
+#include <algorithm>
 
 #include "../lib_deque/deque.h"
 

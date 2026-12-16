@@ -15,7 +15,7 @@ template <typename T> struct TNode {
 
 template <class T>
 class List {
- 
+
  private:
     TNode<T>* _head;
     TNode<T>* _tail;

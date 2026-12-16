@@ -34,13 +34,13 @@ TEST(StackTest, PushPopLifo) {
 TEST(StackTest, TopIsMutable) {
     Stack<int> s;
     s.push(10);
-    s.top() = 42;      
+    s.top() = 42; 
     EXPECT_EQ(s.top(), 42);
 }
 
 TEST(StackTest, PopOnEmpty) {
     Stack<int> s;
-    s.pop();   
+    s.pop();
     EXPECT_TRUE(s.empty());
 }
 
