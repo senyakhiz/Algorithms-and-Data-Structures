@@ -13,7 +13,7 @@ class DSU {
      explicit DSU(size_t size = 0);
      ~DSU();
      void unification(size_t element1, size_t element2);
-     size_t find(size_t element);
+     size_t find(size_t element) const;
 
      size_t get_size() const noexcept;
 
@@ -34,7 +34,7 @@ DSU::~DSU() {
     delete[] _rank;
 }
 
-size_t DSU::find(size_t element) {
+size_t DSU::find(size_t element) const {
     if (element >= _size) {
         throw std::out_of_range("element out of range");
     }
