@@ -31,19 +31,20 @@ class List {
         Iterator(List* list, TNode<T>* node) : _list(list), _node(node) {}
 
         reference operator*()  const {
-            return _node->_data; 
+            return _node->_data;
         }
-        pointer   operator->() const { 
-            return &_node->_data; 
+        pointer   operator->() const {
+            return &_node->_data;
         }
 
-        Iterator& operator++() { 
-            _node = _node->_next; 
-            return *this; }
-        Iterator  operator++(int) { 
-            Iterator tmp(*this); 
-            ++(*this); 
-            return tmp; 
+        Iterator& operator++() {
+            _node = _node->_next;
+            return *this;
+        }
+        Iterator  operator++(int) {
+            Iterator tmp(*this);
+            ++(*this);
+            return tmp;
         }
 
         Iterator& operator--() {
@@ -54,17 +55,17 @@ class List {
             }
             return *this;
         }
-        Iterator operator--(int) { 
-            Iterator tmp(*this); 
-            --(*this); 
-            return tmp; 
+        Iterator operator--(int) {
+            Iterator tmp(*this);
+            --(*this);
+            return tmp;
         }
 
-        bool operator==(const Iterator& o) const { 
-            return _node == o._node; 
+        bool operator==(const Iterator& o) const {
+            return _node == o._node;
         }
-        bool operator!=(const Iterator& o) const { 
-            return _node != o._node; 
+        bool operator!=(const Iterator& o) const {
+            return _node != o._node;
         }
 
      private:
@@ -87,21 +88,21 @@ class List {
         ConstIterator(const Iterator& it) 
             : _list(it._list), _node(it._node) {}
 
-        reference operator*()  const { 
-            return _node->_data; 
+        reference operator*()  const {
+            return _node->_data;
         }
-        pointer   operator->() const { 
-            return &_node->_data; 
+        pointer   operator->() const {
+            return &_node->_data;
         }
 
-        ConstIterator& operator++() { 
-            _node = _node->_next; 
-            return *this; 
+        ConstIterator& operator++() {
+            _node = _node->_next;
+            return *this;
         }
-        ConstIterator  operator++(int) { 
-            ConstIterator tmp(*this); 
-            ++(*this); 
-            return tmp; 
+        ConstIterator  operator++(int) {
+            ConstIterator tmp(*this);
+            ++(*this);
+            return tmp;
         }
 
         ConstIterator& operator--() {
@@ -112,20 +113,20 @@ class List {
             }
             return *this;
         }
-        ConstIterator operator--(int) { 
-            ConstIterator tmp(*this); 
-            --(*this); 
-            return tmp; 
+        ConstIterator operator--(int) {
+            ConstIterator tmp(*this);
+            --(*this);
+            return tmp;
         }
 
-        bool operator==(const ConstIterator& o) const { 
-            return _node == o._node; 
+        bool operator==(const ConstIterator& o) const {
+            return _node == o._node;
         }
-        bool operator!=(const ConstIterator& o) const { 
-            return _node != o._node; 
+        bool operator!=(const ConstIterator& o) const {
+            return _node != o._node;
         }
 
-    private:
+     private:
         const List* _list;
         const TNode<T>* _node;
     };
@@ -165,7 +166,7 @@ class List {
     const_iterator  cbegin() const { return const_iterator(this, _head); }
     const_iterator  cend()   const { return const_iterator(this, nullptr); }
 
-private:
+ private:
     TNode<T>* _head;
     TNode<T>* _tail;
     size_t    _size;
@@ -237,7 +238,11 @@ template<class T>
 void List<T>::push_back(const T& value) {
     TNode<T>* node = new TNode<T>(value);
     node->_prev = _tail;
-    if (_tail) _tail->_next = node; else _head = node;
+    if (_tail != nullptr) {
+        _tail->_next = node;
+    } else {
+        _head = node;
+    }
     _tail = node;
     ++_size;
 }
@@ -246,27 +251,43 @@ template<class T>
 void List<T>::push_front(const T& value) {
     TNode<T>* node = new TNode<T>(value);
     node->_next = _head;
-    if (_head) _head->_prev = node; else _tail = node;
+    if (_head != nullptr) {
+        _head->_prev = node;
+    } else {
+        _tail = node;
+    }
     _head = node;
     ++_size;
 }
 
 template<class T>
 void List<T>::pop_back() {
-    if (!_tail) return;
+    if (_tail == nullptr) {
+        return;
+    }
     TNode<T>* old = _tail;
     _tail = _tail->_prev;
-    if (_tail) _tail->_next = nullptr; else _head = nullptr;
+    if (_tail != nullptr) {
+        _tail->_next = nullptr;
+    } else {
+        _head = nullptr;
+    }
     delete old;
     --_size;
 }
 
 template<class T>
 void List<T>::pop_front() {
-    if (!_head) return;
+    if (_head == nullptr) {
+        return;
+    }
     TNode<T>* old = _head;
     _head = _head->_next;
-    if (_head) _head->_prev = nullptr; else _tail = nullptr;
+    if (_head != nullptr) {
+        _head->_prev = nullptr;
+    } else {
+        _tail = nullptr;
+    }
     delete old;
     --_size;
 }
@@ -292,17 +313,27 @@ void List<T>::reverse() {
         cur->_prev = nxt;
         cur = nxt;
     }
-    TNode<T>* tmp = _head; _head = _tail; _tail = tmp;
+    TNode<T>* tmp = _head;
+    _head = _tail;
+    _tail = tmp;
 }
 
 template<class T>
 void List<T>::remove(const T& value) {
     TNode<T>* cur = _head;
-    while (cur) {
+    while (cur != nullptr) {
         TNode<T>* nxt = cur->_next;
         if (cur->_data == value) {
-            if (cur->_prev) cur->_prev->_next = cur->_next; else _head = cur->_next;
-            if (cur->_next) cur->_next->_prev = cur->_prev; else _tail = cur->_prev;
+            if (cur->_prev != nullptr) {
+                cur->_prev->_next = cur->_next;
+            } else {
+                _head = cur->_next;
+            }
+            if (cur->_next != nullptr) {
+                cur->_next->_prev = cur->_prev;
+            } else {
+                _tail = cur->_prev;
+            }
             delete cur;
             --_size;
         }
