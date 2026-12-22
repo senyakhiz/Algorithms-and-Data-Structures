@@ -545,7 +545,8 @@ Vector<T>::Iterator<Type>::Iterator() noexcept {
 template <typename T>
 template <typename Type>
 template <typename OtherType>
-Vector<T>::Iterator<Type>::Iterator(const Vector<T>::Iterator<OtherType>& other) noexcept {
+Vector<T>::Iterator<Type>::Iterator
+(const Vector<T>::Iterator<OtherType>& other) noexcept {
     _owner = other._owner;
     _pos = other._pos;
     _cur = other._cur;
@@ -578,14 +579,16 @@ Type* Vector<T>::Iterator<Type>::operator->() const noexcept {
 template <typename T>
 template <typename Type>
 template <typename OtherType>
-bool Vector<T>::Iterator<Type>::operator==(const Iterator<OtherType>& other) const noexcept {
+bool Vector<T>::Iterator<Type>::operator==
+(const Iterator<OtherType>& other) const noexcept {
     return _owner == other._owner && _pos == other._pos;
 }
 
 template <typename T>
 template <typename Type>
 template <typename OtherType>
-bool Vector<T>::Iterator<Type>::operator!=(const Iterator<OtherType>& other) const noexcept {
+bool Vector<T>::Iterator<Type>::operator!=
+(const Iterator<OtherType>& other) const noexcept {
     return !(*this == other);
 }
 
