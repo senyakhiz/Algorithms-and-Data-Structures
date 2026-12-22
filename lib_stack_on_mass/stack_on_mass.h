@@ -29,8 +29,6 @@ class TStackOnMass {
      bool check_breckets(std::string expression);
 };
 
-#endif  // LIB_STACK_ON_MASS_STACK_ON_MASS_H_
-
 template <class T>
 TStackOnMass<T>::TStackOnMass(size_t size) : _size(size), _top(0) {
     _data = new T[_size];
@@ -83,3 +81,5 @@ template <class T>
 bool TStackOnMass<T>::is_full() const noexcept {
     return _top == _size;
 }
+
+#endif  // LIB_STACK_ON_MASS_STACK_ON_MASS_H_
