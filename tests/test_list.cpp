@@ -140,27 +140,27 @@ TEST(ListTest, MoveAssignment) {
     EXPECT_TRUE(lst.empty());
 }
 
-//TEST(ListTest, Iterator) {
-//    List<int> lst;
-//    lst.push_back(1);
-//    lst.push_back(2);
-//    lst.push_back(3);
-//    int sum = 0;
-//    for (int v : lst) {
-//        sum += v;
-//    }
-//    EXPECT_EQ(sum, 6);
-//}
-//
-//TEST(ListTest, IteratorEmpty) {
-//    List<int> lst;
-//    EXPECT_EQ(lst.begin(), lst.end());
-//    size_t count = 0;
-//    for (auto it = lst.begin(); it != lst.end(); ++it) {
-//        ++count;
-//    }
-//    EXPECT_EQ(count, 0u);
-//}
+TEST(ListTest, Iterator) {
+    List<int> lst;
+    lst.push_back(1);
+    lst.push_back(2);
+    lst.push_back(3);
+    int sum = 0;
+    for (int v : lst) {
+        sum += v;
+    }
+    EXPECT_EQ(sum, 6);
+}
+
+TEST(ListTest, IteratorEmpty) {
+    List<int> lst;
+    EXPECT_EQ(lst.begin(), lst.end());
+    size_t count = 0;
+    for (auto it = lst.begin(); it != lst.end(); ++it) {
+        ++count;
+    }
+    EXPECT_EQ(count, 0u);
+}
 
 TEST(ListTest, WorksWithStrings) {
     List<std::string> lst;
