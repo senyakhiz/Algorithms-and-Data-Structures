@@ -19,7 +19,6 @@ struct TNode {
 template <class T>
 class List {
  public:
-
     class Iterator {
      public:
         using iterator_category = std::bidirectional_iterator_tag;
@@ -31,25 +30,42 @@ class List {
         Iterator() : _list(nullptr), _node(nullptr) {}
         Iterator(List* list, TNode<T>* node) : _list(list), _node(node) {}
 
-        reference operator*()  const { return _node->_data; }
-        pointer   operator->() const { return &_node->_data; }
+        reference operator*()  const {
+            return _node->_data; 
+        }
+        pointer   operator->() const { 
+            return &_node->_data; 
+        }
 
-        Iterator& operator++() { _node = _node->_next; return *this; }
-        Iterator  operator++(int) { Iterator tmp(*this); ++(*this); return tmp; }
+        Iterator& operator++() { 
+            _node = _node->_next; 
+            return *this; }
+        Iterator  operator++(int) { 
+            Iterator tmp(*this); 
+            ++(*this); 
+            return tmp; 
+        }
 
         Iterator& operator--() {
             if (_node == nullptr) {
                 _node = _list->_tail;
-            }
-            else {
+            } else {
                 _node = _node->_prev;
             }
             return *this;
         }
-        Iterator operator--(int) { Iterator tmp(*this); --(*this); return tmp; }
+        Iterator operator--(int) { 
+            Iterator tmp(*this); 
+            --(*this); 
+            return tmp; 
+        }
 
-        bool operator==(const Iterator& o) const { return _node == o._node; }
-        bool operator!=(const Iterator& o) const { return _node != o._node; }
+        bool operator==(const Iterator& o) const { 
+            return _node == o._node; 
+        }
+        bool operator!=(const Iterator& o) const { 
+            return _node != o._node; 
+        }
 
      private:
         List* _list;
@@ -67,29 +83,47 @@ class List {
 
         ConstIterator() : _list(nullptr), _node(nullptr) {}
         ConstIterator(const List* list, const TNode<T>* node)
-            : _list(list), _node(node) {
+            : _list(list), _node(node) {}
+        ConstIterator(const Iterator& it) 
+            : _list(it._list), _node(it._node) {}
+
+        reference operator*()  const { 
+            return _node->_data; 
         }
-        ConstIterator(const Iterator& it) : _list(it._list), _node(it._node) {}
+        pointer   operator->() const { 
+            return &_node->_data; 
+        }
 
-        reference operator*()  const { return _node->_data; }
-        pointer   operator->() const { return &_node->_data; }
-
-        ConstIterator& operator++() { _node = _node->_next; return *this; }
-        ConstIterator  operator++(int) { ConstIterator tmp(*this); ++(*this); return tmp; }
+        ConstIterator& operator++() { 
+            _node = _node->_next; 
+            return *this; 
+        }
+        ConstIterator  operator++(int) { 
+            ConstIterator tmp(*this); 
+            ++(*this); 
+            return tmp; 
+        }
 
         ConstIterator& operator--() {
             if (_node == nullptr) {
                 _node = _list->_tail;
-            }
-            else {
+            } else {
                 _node = _node->_prev;
             }
             return *this;
         }
-        ConstIterator operator--(int) { ConstIterator tmp(*this); --(*this); return tmp; }
+        ConstIterator operator--(int) { 
+            ConstIterator tmp(*this); 
+            --(*this); 
+            return tmp; 
+        }
 
-        bool operator==(const ConstIterator& o) const { return _node == o._node; }
-        bool operator!=(const ConstIterator& o) const { return _node != o._node; }
+        bool operator==(const ConstIterator& o) const { 
+            return _node == o._node; 
+        }
+        bool operator!=(const ConstIterator& o) const { 
+            return _node != o._node; 
+        }
 
     private:
         const List* _list;
@@ -147,21 +181,33 @@ TNode<T>::TNode(const T& value) {
 }
 
 template<class T>
-List<T>::List() { _head = nullptr; _tail = nullptr; _size = 0; }
+List<T>::List() { 
+    _head = nullptr; 
+    _tail = nullptr; 
+    _size = 0; 
+}
 
 template<class T>
-List<T>::~List() { clear(); }
+List<T>::~List() { 
+    clear(); 
+}
 
 template<class T>
 List<T>::List(const List& other) {
-    _head = nullptr; _tail = nullptr; _size = 0;
+    _head = nullptr; 
+    _tail = nullptr;
+    _size = 0;
     for (const T& v : other) push_back(v);
 }
 
 template<class T>
 List<T>::List(List&& other) noexcept {
-    _head = other._head; _tail = other._tail; _size = other._size;
-    other._head = nullptr; other._tail = nullptr; other._size = 0;
+    _head = other._head; 
+    _tail = other._tail; 
+    _size = other._size;
+    other._head = nullptr; 
+    other._tail = nullptr; 
+    other._size = 0;
 }
 
 template<class T>
@@ -177,8 +223,12 @@ template<class T>
 List<T>& List<T>::operator=(List&& other) noexcept {
     if (this != &other) {
         clear();
-        _head = other._head; _tail = other._tail; _size = other._size;
-        other._head = nullptr; other._tail = nullptr; other._size = 0;
+        _head = other._head; 
+        _tail = other._tail; 
+        _size = other._size;
+        other._head = nullptr; 
+        other._tail = nullptr; 
+        other._size = 0;
     }
     return *this;
 }

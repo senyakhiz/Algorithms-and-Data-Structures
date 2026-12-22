@@ -28,14 +28,29 @@ class List {
 
         Iterator(TNode<T>* node = nullptr) : _node(node) {}
 
-        reference operator*()  const { return _node->_data; }
-        pointer   operator->() const { return &_node->_data; }
+        reference operator*()  const { 
+            return _node->_data; 
+        }
+        pointer   operator->() const { 
+            return &_node->_data; 
+        }
 
-        Iterator& operator++() { _node = _node->_next; return *this; }
-        Iterator  operator++(int) { Iterator tmp(*this); ++(*this); return tmp; }
+        Iterator& operator++() { 
+            _node = _node->_next; 
+            return *this; 
+        }
+        Iterator  operator++(int) { 
+            Iterator tmp(*this);
+            ++(*this); 
+            return tmp; }
 
-        bool operator==(const Iterator& o) const { return _node == o._node; }
-        bool operator!=(const Iterator& o) const { return _node != o._node; }
+
+        bool operator==(const Iterator& o) const { 
+            return _node == o._node; 
+        }
+        bool operator!=(const Iterator& o) const { 
+            return _node != o._node; 
+        }
 
      private:
         TNode<T>* _node;
@@ -53,14 +68,29 @@ class List {
         ConstIterator(const TNode<T>* node = nullptr) : _node(node) {}
         ConstIterator(const Iterator& it) : _node(it._node) {}
 
-        reference operator*()  const { return _node->_data; }
-        pointer   operator->() const { return &_node->_data; }
+        reference operator*()  const { 
+            return _node->_data; 
+        }
+        pointer   operator->() const { 
+            return &_node->_data; 
+        }
 
-        ConstIterator& operator++() { _node = _node->_next; return *this; }
-        ConstIterator  operator++(int) { ConstIterator tmp(*this); ++(*this); return tmp; }
+        ConstIterator& operator++() { 
+            _node = _node->_next; 
+            return *this; 
+        }
+        ConstIterator  operator++(int) { 
+            ConstIterator tmp(*this); 
+            ++(*this); 
+            return tmp; 
+        }
 
-        bool operator==(const ConstIterator& o) const { return _node == o._node; }
-        bool operator!=(const ConstIterator& o) const { return _node != o._node; }
+        bool operator==(const ConstIterator& o) const { 
+            return _node == o._node; 
+        }
+        bool operator!=(const ConstIterator& o) const { 
+            return _node != o._node; 
+        }
 
      private:
         const TNode<T>* _node;
@@ -93,12 +123,24 @@ class List {
 
     void clear();
 
-    iterator        begin() { return iterator(_head); }
-    iterator        end() { return iterator(nullptr); }
-    const_iterator  begin()  const { return const_iterator(_head); }
-    const_iterator  end()    const { return const_iterator(nullptr); }
-    const_iterator  cbegin() const { return const_iterator(_head); }
-    const_iterator  cend()   const { return const_iterator(nullptr); }
+    iterator begin() {
+        return iterator(_head);
+    }
+    iterator end() {
+        return iterator(nullptr); 
+    }
+    const_iterator begin()  const {
+        return const_iterator(_head); 
+    }
+    const_iterator end()    const {
+        return const_iterator(nullptr); 
+    }
+    const_iterator cbegin() const {
+        return const_iterator(_head); 
+    }
+    const_iterator cend()   const {
+        return const_iterator(nullptr); 
+    }
 
 private:
     TNode<T>* _head;
