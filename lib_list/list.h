@@ -59,15 +59,15 @@ class List {
     };
 
     class ConstIterator {
-    public:
+     public:
         using iterator_category = std::forward_iterator_tag;
         using value_type = T;
         using difference_type = std::ptrdiff_t;
         using pointer = const T*;
         using reference = const T&;
 
-        ConstIterator(const TNode<T>* node = nullptr) : _node(node) {}
-        ConstIterator(const Iterator& it) : _node(it._node) {}
+        explicit ConstIterator(const TNode<T>* node = nullptr) : _node(node) {}
+        explicit ConstIterator(const Iterator& it) : _node(it._node) {}
 
         reference operator*()  const {
             return _node->_data;
@@ -148,8 +148,6 @@ class List {
     TNode<T>* _tail;
     size_t _size;
 };
-
-#endif  // LIB_LIST_LIST_H_
 
 template <class T>
 TNode<T>::TNode(const T& value) {
@@ -281,3 +279,5 @@ void List<T>::clear() {
     _tail = nullptr;
     _size = 0;
 }
+
+#endif  // LIB_LIST_LIST_H_

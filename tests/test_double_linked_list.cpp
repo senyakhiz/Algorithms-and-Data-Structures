@@ -130,8 +130,9 @@ TEST(DListTest, Reverse) {
     lst.pop_front();
     EXPECT_EQ(lst.front(), 2);
     lst.pop_back();
-    EXPECT_EQ(lst.front(), 1);
-    EXPECT_EQ(lst.back(), 1);
+    EXPECT_EQ(lst.front(), 2);
+    EXPECT_EQ(lst.back(), 2);
+    EXPECT_EQ(lst.size(), 1u);
 }
 
 TEST(DListTest, Remove) {

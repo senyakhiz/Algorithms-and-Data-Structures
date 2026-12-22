@@ -73,7 +73,7 @@ class Vector {
     class Iterator {
      private:
         const Vector* _owner;
-        size_t _pos;        
+        size_t _pos;
 
         Type* _cur;
 
@@ -528,7 +528,7 @@ void Vector<T>::Iterator<Type>::update_cur() noexcept {
 template <typename T>
 template <typename Type>
 Vector<T>::Iterator<Type>::Iterator(const Vector* owner, size_t pos) noexcept {
-    _owner = owner; 
+    _owner = owner;
     _pos = pos;
     _cur = nullptr;
     update_cur();

@@ -195,7 +195,7 @@ List<T>::~List() {
 
 template<class T>
 List<T>::List(const List& other) {
-    _head = nullptr; 
+    _head = nullptr;
     _tail = nullptr;
     _size = 0;
     for (const T& v : other) push_back(v);
