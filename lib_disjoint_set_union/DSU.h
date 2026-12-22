@@ -72,4 +72,4 @@ size_t DSU::get_size() const noexcept {
     return _size;
 }
 
-#endif // LIB_DISJOINT_SET_UNION_DSU_H_
+#endif  // LIB_DISJOINT_SET_UNION_DSU_H_

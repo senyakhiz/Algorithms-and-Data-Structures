@@ -26,7 +26,7 @@ class List {
         using pointer = T*;
         using reference = T&;
 
-        Iterator(TNode<T>* node = nullptr) : _node(node) {}
+        explicit Iterator(TNode<T>* node = nullptr) : _node(node) {}
 
         reference operator*()  const {
             return _node->_data;
@@ -78,7 +78,7 @@ class List {
 
         ConstIterator& operator++() {
             _node = _node->_next;
-            return *this; 
+            return *this;
         }
         ConstIterator  operator++(int) {
             ConstIterator tmp(*this);
@@ -143,7 +143,7 @@ class List {
         return const_iterator(nullptr);
     }
 
-private:
+ private:
     TNode<T>* _head;
     TNode<T>* _tail;
     size_t _size;
@@ -223,8 +223,7 @@ void List<T>::push_back(const T& value) {
     TNode<T>* node = new TNode<T>(value);
     if (_tail == nullptr) {
         _head = node;
-    }
-    else {
+    } else {
         _tail->_next = node;
     }
     _tail = node;

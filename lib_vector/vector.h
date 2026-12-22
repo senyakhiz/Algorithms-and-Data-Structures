@@ -71,9 +71,9 @@ class Vector {
 
     template <typename Type>
     class Iterator {
-    private:
-        const Vector* _owner; 
-        size_t _pos;         
+     private:
+        const Vector* _owner;
+        size_t _pos;        
 
         Type* _cur;
 
@@ -84,10 +84,10 @@ class Vector {
         friend class Iterator;
         friend class Vector;
 
-    public:
+     public:
         Iterator() noexcept;
         template <typename OtherType>
-        Iterator(const Vector<T>::Iterator<OtherType>& other) noexcept;
+        explicit Iterator(const Vector<T>::Iterator<OtherType>& other) noexcept;
 
         Iterator& operator=(const Iterator& other) noexcept;
         Type& operator*() const noexcept;
@@ -520,8 +520,7 @@ void Vector<T>::Iterator<Type>::update_cur() noexcept {
         _owner->_mem._capacity > 0 && _pos < _owner->_mem._size) {
         size_t real_index = (_owner->_front + _pos) % _owner->_mem._capacity;
         _cur = _owner->_mem._data + real_index;
-    }
-    else {
+    } else {
         _cur = nullptr;
     }
 }
@@ -618,11 +617,9 @@ Vector<T>::Iterator<Type>::operator+=(std::ptrdiff_t n) noexcept {
         std::ptrdiff_t new_pos = static_cast<std::ptrdiff_t>(_pos) + n;
         if (new_pos < 0) {
             _pos = 0;
-        }
-        else if (new_pos > static_cast<std::ptrdiff_t>(_owner->_mem._size)) {
+        } else if (new_pos > static_cast<std::ptrdiff_t>(_owner->_mem._size)) {
             _pos = _owner->_mem._size;
-        }
-        else {
+        } else {
             _pos = static_cast<size_t>(new_pos);
         }
         update_cur();

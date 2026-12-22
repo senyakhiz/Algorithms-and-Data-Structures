@@ -85,7 +85,7 @@ class List {
         ConstIterator() : _list(nullptr), _node(nullptr) {}
         ConstIterator(const List* list, const TNode<T>* node)
             : _list(list), _node(node) {}
-        ConstIterator(const Iterator& it) 
+        explicit ConstIterator(const Iterator& it)
             : _list(it._list), _node(it._node) {}
 
         reference operator*()  const {
@@ -182,15 +182,15 @@ TNode<T>::TNode(const T& value) {
 }
 
 template<class T>
-List<T>::List() { 
-    _head = nullptr; 
-    _tail = nullptr; 
-    _size = 0; 
+List<T>::List() {
+    _head = nullptr;
+    _tail = nullptr;
+    _size = 0;
 }
 
 template<class T>
-List<T>::~List() { 
-    clear(); 
+List<T>::~List() {
+    clear();
 }
 
 template<class T>
@@ -203,11 +203,11 @@ List<T>::List(const List& other) {
 
 template<class T>
 List<T>::List(List&& other) noexcept {
-    _head = other._head; 
-    _tail = other._tail; 
+    _head = other._head;
+    _tail = other._tail;
     _size = other._size;
-    other._head = nullptr; 
-    other._tail = nullptr; 
+    other._head = nullptr;
+    other._tail = nullptr;
     other._size = 0;
 }
 
@@ -224,11 +224,11 @@ template<class T>
 List<T>& List<T>::operator=(List&& other) noexcept {
     if (this != &other) {
         clear();
-        _head = other._head; 
-        _tail = other._tail; 
+        _head = other._head;
+        _tail = other._tail;
         _size = other._size;
-        other._head = nullptr; 
-        other._tail = nullptr; 
+        other._head = nullptr;
+        other._tail = nullptr;
         other._size = 0;
     }
     return *this;
